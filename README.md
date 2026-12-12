@@ -2,9 +2,9 @@
 
 **Reverse Engineering · Android Internals · Pwn**
 
-> Read the source. Follow the trace. Write it down.
+![Read the source. Follow the trace. Write it down.](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=1300&color=58A6FF&vCenter=true&width=640&height=36&lines=Read+the+source.;Follow+the+trace.;Write+it+down.)
 
-I'm a university student studying binary security, with a focus on Android internals and native code. I follow execution across Java, JNI, native libraries, and system interfaces to understand how a program works—and test that understanding through debugging, small tools, and reproducible experiments.
+I'm a university student studying binary security, with a focus on Android internals and native code. I follow execution across Java, JNI, native libraries, and system interfaces, then test my understanding through debugging, small tools, and reproducible experiments.
 
 My notes document the evidence, failed assumptions, and details needed to reproduce the result.
 
@@ -35,6 +35,10 @@ My notes document the evidence, failed assumptions, and details needed to reprod
 
 **Languages:** C/C++, Python, Java, Go, ARM64 assembly  
 **Analysis & debugging:** IDA Pro, Ghidra, GDB, Frida, Unicorn, D810
+
+## Activity
+
+[![GitHub contribution calendar](https://ghchart.rshah.org/58a6ff/dayDReam-10)](https://github.com/dayDReam-10)
 
 ---
 
