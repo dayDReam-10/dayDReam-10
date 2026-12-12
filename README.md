@@ -1,52 +1,54 @@
-# ⚡ dayDReam-10
+# dayDReam-10
 
-**CTF player · Reverse engineering · Pwn · Android internals**
-
-![Read the source. Follow the trace.](assets/terminal.svg)
+CTF player · Android internals · Reverse engineering / Pwn
 
 > Read the source. Follow the trace. Write it down.
 
-I'm a university student learning binary security, one program at a time. Most of my time goes into reverse engineering, Pwn challenges, and understanding what happens beneath an Android app.
+CS student working the seam between the Android runtime and binary exploitation — Binder transactions, ELF loading, and the checks that decide whether a process is allowed to run. The notes are experiments and debugging sessions, recorded so the same question doesn't get answered twice.
 
-I like following a question down to the source: how a binary is loaded, how an injection works, or why a check behaves the way it does. My notes are a record of that process — experiments, debugging sessions, and things I had to figure out twice.
+## Scope
 
-## What I'm exploring
+```text
+current   ART internals · OLLVM devirtualization · anti-instrumentation
+reading   binder transaction path · linker and .so load · PMU side channels
+```
 
-- **Reverse engineering:** native binaries, Android internals, and game engines.
-- **Binary exploitation:** CTF challenges, Linux debugging, and reproducible Pwn environments.
-- **Android research:** ELF loading, process injection, environment detection, and vulnerability analysis.
-- **Building things:** Java, Python, and C++ projects that turn an idea into something usable.
+**Android runtime & IPC** — Binder C/S without the Java wrapper: hand-built `Parcel` payloads straight at `system_server`. Inline `svc` where libc gets in the way, `ioctl` as the physical convergence point. JNI dynamic and static registration, `ArtMethod` layout, `ClassLoader` and `InMemoryDexClassLoader`.
 
-## On my desk
+**Static analysis** — ELF structure, dynamic linking, GOT/PLT hijack, `.so` load and process memory maps. Unicorn emulation plus graph BFS to rebuild OLLVM flattened control flow.
 
-| Area | Tools |
+**Instrumentation** — Frida down to `ArtMethod` replacement; ptrace, zygote injection, ELF infection through `DT_NEEDED`.
+
+**Anti-instrumentation** — R^X paging, VT-x, shadow PFN. On the detection side: PMU counter anomalies, TLB shootdown latency, `mprotect` permission perturbation.
+
+**Integrity & risk control** — APK Signature V1/V2/V3 block layout, anti-repacking, Janus; `readlinkat` and `fstat` against IO redirection. Fingerprinting across cloud handsets, multi-open sandboxes via path redirection, emulators via sensor and battery noise floor; decoy Java APIs against native-side collection. TEE boundary and Binder hijack.
+
+**Vulnerability research** — Reproduced `CVE-2024-31317` (Zygote deserialization privesc) and `CVE-2026-43499`. LLM-agent assisted sample triage with zero-trust preprocessing against prompt injection.
+
+## Stack
+
+```text
+languages   C/C++ · Python · ARM64 asm · Java · Go
+tools       IDA Pro · Ghidra · Frida · Unicorn · GDB · x32dbg · D810
+systems     Linux · Docker
+```
+
+## Repositories
+
+| Repo | Contents |
 | --- | --- |
-| Reverse engineering & debugging | IDA Pro, x32dbg, GDB |
-| Environments | Linux, Docker |
-| Languages | Java, Python, C++ |
+| [CTF](https://github.com/dayDReam-10/CTF) | RE/Pwn writeups, Android notes, experiments with ELF loading and injection. |
+| [Blog](https://github.com/dayDReam-10/Blog) | Source of dr-blog.top — technical notes and the occasional essay. |
 
-## Projects & notes
-
-| Project | What you'll find |
-| --- | --- |
-| [CTF](https://github.com/dayDReam-10/CTF) | RE/Pwn writeups, Android notes, and experiments with ELF loading and injection. |
-| [pwn-docker-env](https://github.com/dayDReam-10/pwn-docker-env) | Docker configuration for a reproducible Pwn environment. |
-| [StudioWork](https://github.com/dayDReam-10/StudioWork) | A university studio assessment project: a Java video-sharing and exhibition-ticket platform built with Servlet, JSP, JDBC, MySQL, Redis, WebSocket, and embedded Tomcat. |
-| [Blog](https://github.com/dayDReam-10/Blog) | The source of my personal blog: technical notes, projects, and the occasional essay. |
-
-## From the notebook
+## Notes
 
 - [GhostLock: CVE-2026-43499](https://dr-blog.top/article.html?id=20260922) — Android kernel vulnerability analysis.
 - [Unreal Engine 4 reverse engineering](https://dr-blog.top/article.html?id=20260923-ue4) — notes from an Android CTF challenge.
-- [Environment detection & countermeasures](https://dr-blog.top/article.html?id=20260930-env-detection) — Frida, Root, Magisk, and KernelSU.
+- [Environment detection & countermeasures](https://dr-blog.top/article.html?id=20260930-env-detection) — Frida, Root, Magisk, KernelSU.
 - [ELF format & loading](https://dr-blog.top/article.html?id=20261005-elf-basics) — following the path from file to process.
-
-## A little activity
-
-![Animated contribution calendar](profile-3d-contrib/profile-season-animate.svg)
-
-<sub>Generated daily with <a href="https://github.com/yoshi389111/github-profile-3d-contrib">github-profile-3d-contrib</a>.</sub>
 
 ---
 
 [Blog ↗](https://dr-blog.top/) · [GitHub ↗](https://github.com/dayDReam-10)
+
+两处配套清理：一是 `assets/terminal.svg` 现在已无引用，可以删除；二是原来的 3D 贡献日历由 `.github/workflows` 里的 `github-profile-3d-contrib` 定时生成，必须停用对应的 workflow，否则 `profile-3d-contrib/` 目录仍会每天提交。你只要让这个 commit 不停掉，仓库就会继续被自动向该目录提交内容。
